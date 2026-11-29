@@ -374,6 +374,87 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <button type="button" class="tbtn on" id="bSound" aria-pressed="true"><b id="soundIco">♪</b><span id="soundTxt">Звук</span></button>
     <button type="button" class="tbtn" id="bTheme"><b id="themeIco">◐</b><span id="themeTxt">Светлый класс</span></button>
     <button type="button" class="tbtn" id="bFull"><b>⛶</b><span id="fullTxt">На весь экран</span></button>
+    /* ═════════ МЕНЮ ВЫБОРА ИГРЫ ═════════ */
+.menu-view {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink0);
+  padding: 2rem;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.menu-view.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.menu-container {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+}
+.menu-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--text);
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+.menu-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+.menu-btn {
+  background: var(--surf);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text);
+  text-align: center;
+}
+.menu-btn:hover {
+  background: var(--surf2);
+  border-color: var(--red);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(224, 42, 31, 0.15);
+}
+.menu-btn:active {
+  transform: translateY(-2px);
+}
+.menu-btn__icon {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+.menu-btn__text {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--red-hot);
+  text-transform: uppercase;
+}
+.menu-btn__desc {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  color: var(--dim);
+  line-height: 1.6;
+  max-width: 280px;
+}
+/* Принудительное скрытие игрового поля до выбора */
+#playView.hidden {
+  display: none !important;
+}
   </div>
 </header>
 
@@ -1278,6 +1359,37 @@ if(!S.order.length)buildOrder();
 S.pos=clamp(S.pos,0,Math.max(0,S.order.length-1));
 refreshSeg();renderQuestion();paintTimer();syncFull();FX.init();
 })();
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const menuView = document.getElementById('menuView');
+    const playView = document.getElementById('playView');
+    const menuButtons = document.querySelectorAll('.menu-btn');
+
+    if (menuView && playView) {
+      // Скрываем игровое поле при загрузке, показываем только меню
+      playView.classList.add('hidden');
+      
+      menuButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const selectedGame = btn.getAttribute('data-game');
+          
+          if (selectedGame === 'quiz') {
+            // Запуск первой игры (существующая викторина)
+            menuView.classList.add('hidden');
+            playView.classList.remove('hidden');
+            console.log('Запущена игра: Викторина § 9–10');
+          } else if (selectedGame === 'game2') {
+            // Логика для второй игры
+            alert('Вторая игра находится в разработке. Здесь будет запуск альтернативного режима.');
+            // В будущем замените alert на:
+            // menuView.classList.add('hidden');
+            // document.getElementById('game2View').classList.remove('hidden');
+          }
+        });
+      });
+    }
+  });
 </script>
 </body>
 </html>
